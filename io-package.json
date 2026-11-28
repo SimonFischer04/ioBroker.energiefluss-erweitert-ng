@@ -216,7 +216,11 @@
       }
     ],
     "dataFolder": "energiefluss-erweitert-ng.%INSTANCE%",
-    "messagebox": true
+    "messagebox": true,
+    "supportedMessages": {
+      "custom": true,
+      "help": true
+    }
   },
   "protectedNative": [
     "password"
