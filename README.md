@@ -39,11 +39,26 @@ This adapter provides a dynamic and animated visualization of energy flows for a
 * :eyeglasses: [Views Showcase (upstream)](https://forum.iobroker.net/topic/74890/energiefluss-erweitert-ansichten/)
 * :grey_question: [Wiki (upstream)](https://www.kreyenborg.koeln/wissensdatenbank/Kategorie/iobroker-energiefluss-erweitert/)
 
+### MCP and agent help
+
+Agents such as pi-agent can discover the adapter through `common.supportedMessages.help` and read its instance-specific help through `adapter_help`. The reply describes the dashboard data and calculation states, including which results depend on the workspace configuration. [pi-agent documentation](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
+
+From an ioBroker JavaScript script, call `help` with the instance number you want to query.
+
+```javascript
+sendTo('energiefluss-erweitert-ng.0', 'help', {}, response => log(response.help));
+```
+
+The response contains the `help` text and a `commands` array with `{ command: 'help', write: false }`.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- Added read-only MCP help for the instance's dashboard data and calculations.
+
 ### 0.8.4 (2026-11-03)
 - (SimonFischer04) First release as standalone adapter `energiefluss-erweitert-ng` (fork of `energiefluss-erweitert` 0.8.3)
 - (SimonFischer04) Added: Support for running behind a reverse proxy on a non-root path (upstream #502)

@@ -9,6 +9,7 @@
 const utils = require('@iobroker/adapter-core');
 const fs = require('node:fs');
 const path = require('node:path');
+const { getAdapterHelp } = require('./lib/help.js');
 const systemDictionary = require('./lib/dictionary.js');
 let instanceDir;
 const backupDir = '/backup';
@@ -161,6 +162,13 @@ class EnergieflussErweitertNg extends utils.Adapter {
      * @param obj Message Object
      */
     async onMessage(obj) {
+        if (obj?.command === 'help') {
+            if (obj.callback) {
+                this.sendTo(obj.from, obj.command, getAdapterHelp(this.namespace), obj.callback);
+            }
+            return;
+        }
+
         //this.log.debug(`[onMessage] received command: ${obj.command} with message: ${JSON.stringify(obj.message)}`);
         if (obj && obj.message) {
             if (typeof obj.message === 'object') {
