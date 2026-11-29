@@ -11,6 +11,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { getAdapterHelp } = require('./lib/help.js');
 const systemDictionary = require('./lib/dictionary.js');
+const { prepareImport, importWorkspace } = require('./lib/import-original.js');
 let instanceDir;
 const backupDir = '/backup';
 
@@ -40,6 +41,27 @@ let subscribeArray = [];
 
 let systemLang = 'en';
 
+const importErrors = {
+    selectSource: ['Select an original instance.', 'Wählen Sie eine Originalinstanz aus.'],
+    sourceMissing: ['The original instance could not be found.', 'Die Originalinstanz wurde nicht gefunden.'],
+    differentHost: [
+        'The original instance, the NG instance and their Web adapters must use the same host.',
+        'Die Originalinstanz, die NG-Instanz und ihre Web-Adapter müssen auf demselben Host liegen.',
+    ],
+    invalidConfiguration: [
+        'The original instance has no valid saved configuration.',
+        'Die Originalinstanz hat keine gültige gespeicherte Konfiguration.',
+    ],
+    configurationChanged: [
+        'The NG configuration changed during the import. Please try again.',
+        'Die NG-Konfiguration wurde während des Imports geändert. Bitte versuchen Sie es erneut.',
+    ],
+    imageConflict: [
+        'The NG gallery already has a different image named %s. Rename or move that image before importing.',
+        'In der NG-Galerie gibt es bereits ein anderes Bild mit dem Namen %s. Benennen Sie es vor dem Import um oder verschieben Sie es.',
+    ],
+};
+
 class EnergieflussErweitertNg extends utils.Adapter {
     constructor(options) {
         super({
@@ -47,6 +69,7 @@ class EnergieflussErweitertNg extends utils.Adapter {
             name: 'energiefluss-erweitert-ng',
             useFormatDate: true,
         });
+        this.importRunning = false;
         this.on('ready', this.onReady.bind(this));
         this.on('stateChange', this.onStateChange.bind(this));
         // this.on('objectChange', this.onObjectChange.bind(this));
@@ -172,9 +195,17 @@ class EnergieflussErweitertNg extends utils.Adapter {
         //this.log.debug(`[onMessage] received command: ${obj.command} with message: ${JSON.stringify(obj.message)}`);
         if (obj && obj.message) {
             if (typeof obj.message === 'object') {
+                if (this.importRunning && ['_saveConfiguration', '_restoreBackup'].includes(obj.command)) {
+                    this.sendTo(obj.from, obj.command, { error: 'Import in progress.' }, obj.callback);
+                    return;
+                }
                 // Request the list of Backups
                 let fileList = [];
                 switch (obj.command) {
+                    case '_previewOriginalImport':
+                    case '_importOriginal':
+                        await this.onImportMessage(obj);
+                        break;
                     case '_getBackups': {
                         const listBackups = path.join(instanceDir + backupDir);
                         fs.readdir(listBackups, (err, files) => {
@@ -380,6 +411,80 @@ class EnergieflussErweitertNg extends utils.Adapter {
                 if (obj.callback) {
                     this.sendTo(obj.from, obj.command, { error: 'Incomplete message' }, obj.callback);
                 }
+            }
+        }
+    }
+
+    /**
+     * Handles requests from the import tab in ioBroker Admin.
+     *
+     * @param obj ioBroker message
+     */
+    async onImportMessage(obj) {
+        if (!obj.callback) {
+            return;
+        }
+        const preview = obj.command === '_previewOriginalImport';
+        const german = this.language === 'de';
+        const reply = (result, error = false) =>
+            this.sendTo(
+                obj.from,
+                obj.command,
+                preview ? { text: result } : error ? { error: result } : { result },
+                obj.callback,
+            );
+        if (!/^system\.adapter\.admin\.\d+$/.test(obj.from)) {
+            reply(
+                german ? 'Der Import ist in ioBroker Admin verfügbar.' : 'Import is available in ioBroker Admin.',
+                true,
+            );
+            return;
+        }
+        if (this.importRunning) {
+            reply(german ? 'Ein Import läuft bereits.' : 'An import is already running.', true);
+            return;
+        }
+
+        if (!preview) {
+            this.importRunning = true;
+        }
+        try {
+            const source = obj.message.source;
+            if (preview) {
+                const { images } = await prepareImport(this, source);
+                reply(
+                    german ? `${source} · ${images.size} Galeriebilder` : `${source} · ${images.size} gallery images`,
+                );
+            } else {
+                const { added, total } = await importWorkspace(this, source);
+                this.log.info(
+                    `Imported configuration and ${total} gallery images from ${source} (${added} newly copied).`,
+                );
+                reply(
+                    german
+                        ? `Import abgeschlossen. ${added} von ${total} Galeriebildern wurden neu kopiert. Laden Sie die NG-Visualisierung neu.`
+                        : `Import complete. ${added} of ${total} gallery images were newly copied. Reload the NG visualization.`,
+                );
+            }
+        } catch (error) {
+            const message = Object.hasOwn(importErrors, error.message) ? importErrors[error.message] : null;
+            if (message) {
+                reply(
+                    message[german ? 1 : 0].replace('%s', () => error.filename),
+                    true,
+                );
+            } else {
+                this.log.error(`Original import failed: ${error.message}`);
+                reply(
+                    german
+                        ? 'Der Import ist fehlgeschlagen. Details stehen im ioBroker-Protokoll.'
+                        : 'Import failed. See the ioBroker log for details.',
+                    true,
+                );
+            }
+        } finally {
+            if (!preview) {
+                this.importRunning = false;
             }
         }
     }
