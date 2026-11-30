@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "energiefluss-erweitert-ng",
-    "version": "0.8.4",
+    "version": "0.9.0",
     "news": {
+      "0.9.0": {
+        "en": "Added read-only MCP help for the instance's dashboard data and calculations.",
+        "de": "Schreibgeschützte MCP-Hilfe für Instanzdaten und Berechnungen hinzugefügt.",
+        "ru": "Добавлена доступная только для чтения справка MCP для данных и вычислений на панели управления экземпляра.",
+        "pt": "Adição de ajuda MCP de leitura para os dados e cálculos do painel da instância.",
+        "nl": "MCP-hulp voor alleen-lezen toegevoegd voor de dashboardgegevens en berekeningen van de instance.",
+        "fr": "Ajout d'une aide MCP en lecture seule pour les données et les calculs de l'instance.",
+        "it": "Aggiunta guida MCP in sola lettura per i dati e i calcoli del dashboard.",
+        "es": "Se ha añadido ayuda de MCP de solo lectura para los datos y cálculos del panel de la instancia.",
+        "pl": "Dodano pomoc MCP tylko do odczytu dla danych i obliczeń pulpitu nawigacyjnego instancji.",
+        "uk": "Додана довідка MCP лише для читання для даних інформаційної панелі та обчислень екземпляра.",
+        "zh-cn": "为实例的仪表板数据和计算添加了只读 MCP 帮助。"
+      },
       "0.8.4": {
         "en": "First release as standalone adapter `energiefluss-erweitert-ng` (fork of `energiefluss-erweitert` 0.8.3)\nAdded: Support for running behind a reverse proxy on a non-root path (upstream #502)\nRemoved: Donation links and PayPal buttons of the original author",
         "de": "Erste Version als Standalone-Adapter `energiefluss-erweitert-ng` (Fork von `energiefluss-erweitert` 0.8.3)\nHinzugefügt: Unterstützung für Reverse-Proxy ohne Root-Pfad (Upstream #502)\nEntfernt: Spendenlinks und PayPal-Buttons des Urautors",
@@ -80,19 +93,6 @@
         "pl": "Dodano: Konwersja elementu tekstowego do elementu danych\nDodano: Teraz obsługuje Web- Adapter z socket.io adapter używany (# 333)",
         "uk": "Додано: Перетворення текстового елемента до елемента джерела даних\nДодано: Тепер підтримує Web-адаптер з адаптером Socket.io (#333)",
         "zh-cn": "添加: 将文本元素转换为数据源元素\n添加: 现在支持使用套接字的 Web-Adapter (# 333)"
-      },
-      "0.7.7": {
-        "en": "FIX: Issues found by ioBroker-Adapter-Checker (348)\nAdded: When adding a new datasource, the associated name of this datasource is set as recommended alias",
-        "de": "FIX: Probleme gefunden von ioBroker-Adapter-Checker (348)\nHinzugefügt: Beim Hinzufügen einer neuen Datenquelle wird der zugehörige Name dieser Datenquelle als empfohlene Alias gesetzt",
-        "ru": "Вопросы, найденные ioBroker-Adapter-Checker (348)\nДобавлено: При добавлении нового источника данных соответствующее имя этого источника данных устанавливается в качестве рекомендуемого псевдонима",
-        "pt": "FIX: Problemas encontrados pelo ioBroker-Adapter-Checker (348)\nAdicionado: Ao adicionar um novo código de dados, o nome associado deste código de dados é definido como alias recomendados",
-        "nl": "FIX: Problemen gevonden door ioBroker-Adapter-Checker (348)\nToegevoegd: Bij het toevoegen van een nieuwe gegevensbron wordt de geassocieerde naam van deze gegevensbron ingesteld als aanbevolen alias",
-        "fr": "FIX: Problèmes trouvés par ioBroker-Adapter-Checker (348)\nAjouté : Lors de l'ajout d'une nouvelle source de données, le nom associé de cette source de données est défini comme alias recommandé",
-        "it": "FIX: Problemi trovati da ioBroker-Adapter-Checker (348)\nAggiunto: Quando si aggiunge una nuova datasource, il nome associato di questa datasource viene impostato come alias consigliato",
-        "es": "FIX: Problemas encontrados por ioBroker-Adapter-Checker (348)\nAñadido: Al agregar un nuevo fuente de datos, el nombre asociado de este fuente de datos se establece como alias recomendados",
-        "pl": "FIX: Issues found by jOBroker- Adapter- Checker (348)\nDodano: Przy dodawaniu nowych danych, powiązana nazwa tych danych jest ustawiana jako rekomendowany alias",
-        "uk": "FIX: Питання, знайдені ioBroker-адаптер-Checker (348)\nДодано: При додаванні нового джерела даних, асоційоване ім'я цього джерела даних встановлюється як рекомендована псевдонім",
-        "zh-cn": "FIX: ioBroker-Adapter-Checker(348)发现的问题\n添加:在添加新数据源时,此数据源的相关名称被设定为推荐的别名"
       }
     },
     "titleLang": {
