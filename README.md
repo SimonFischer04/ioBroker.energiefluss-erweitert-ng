@@ -41,11 +41,26 @@ This adapter provides a dynamic and animated visualization of energy flows for a
 * :eyeglasses: [Views Showcase (upstream)](https://forum.iobroker.net/topic/74890/energiefluss-erweitert-ansichten/)
 * :grey_question: [Wiki (upstream)](https://www.kreyenborg.koeln/wissensdatenbank/Kategorie/iobroker-energiefluss-erweitert/)
 
+### MCP and agent help
+
+Agents such as pi-agent can discover the adapter through `common.supportedMessages.help` and read its instance-specific help through `adapter_help`. The reply describes the dashboard data and calculation states, including which results depend on the workspace configuration. [pi-agent documentation](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
+
+From an ioBroker JavaScript script, call `help` with the instance number you want to query.
+
+```javascript
+sendTo('energiefluss-erweitert-ng.0', 'help', {}, response => log(response.help));
+```
+
+The response contains the `help` text and a `commands` array with `{ command: 'help', write: false }`.
+
 ## Changelog
 <!--
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.9.0 (2026-11-30)
+- Added read-only MCP help for the instance's dashboard data and calculations.
+
 ### 0.8.4 (2026-11-03)
 - (SimonFischer04) First release as standalone adapter `energiefluss-erweitert-ng` (fork of `energiefluss-erweitert` 0.8.3)
 - (SimonFischer04) Added: Support for running behind a reverse proxy on a non-root path (upstream #502)
@@ -70,19 +85,6 @@ This adapter provides a dynamic and animated visualization of energy flows for a
 ### 0.8.1 (2025-10-21)
 - FIX: Dialog for line animation overrides was not opening
 - Added: VIS and VIS-2 widget added. Just drag the widget to VIS and set the adapter instance
-
-### 0.8.0 (2025-10-21)
-- FIX: Editing a datasource was not accepting the new choosen state (#374)
-- FIX: When using **Animation dependency** 'Dots' or 'Duration' the animation could "jump" during recalculation (now the 'jump' is smoothly animated)
-- FIX: 'Manual value change' of click actions now better detect the value type of the destination source
-- FIX: Line was not hidden when 2 directions *and* display dependency are enabled
-- Added: A new property 'Distance between the dot blocks' inside 'animation'-tab is available. This setting can be used, to define the distance between dot-blocks
-- Added: Some more error handling for overrides. Now they are checked, if they have the correct format and/or syntax
-- Added: 2 new override properties are available: "addClass" and "removeClass" which allow the user, to add or remove own defined CSS classes
-- Added: The workspace will be centered itself to the current selected element
-- Added: Better support for touch-devices including different modes for moving the workspace and editing elements
-- Added: Few language and design corrections, code optimization
-- Added: Right Clicking or long press on liveview opens a context menu, to easily switch between instances or display the configuration
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -89,6 +89,72 @@
             }
          }
       },
+      "_ImportTab": {
+         "type": "panel",
+         "label": {
+            "en": "Import",
+            "de": "Import"
+         },
+         "items": {
+            "_importInfo": {
+               "type": "staticText",
+               "text": {
+                  "en": "Import a saved visualization and its gallery images from Energiefluss-erweitert on the same ioBroker host.",
+                  "de": "Übernehmen Sie die gespeicherte Visualisierung und ihre Galeriebilder von Energiefluss-erweitert auf demselben ioBroker-Host."
+               },
+               "xs": 12
+            },
+            "importSource": {
+               "type": "instance",
+               "adapter": "energiefluss-erweitert",
+               "label": {
+                  "en": "Original instance",
+                  "de": "Originalinstanz"
+               },
+               "doNotSave": true,
+               "newLine": true,
+               "xs": 12,
+               "sm": 6
+            },
+            "_importPreview": {
+               "type": "textSendTo",
+               "command": "_previewOriginalImport",
+               "jsonData": "{\"source\":\"${data.importSource}\"}",
+               "alsoDependsOn": ["importSource"],
+               "hidden": "!data.importSource",
+               "newLine": true,
+               "xs": 12
+            },
+            "_importStart": {
+               "type": "sendTo",
+               "command": "_importOriginal",
+               "jsonData": "{\"source\":\"${data.importSource}\"}",
+               "label": {
+                  "en": "Start import",
+                  "de": "Import starten"
+               },
+               "disabled": "!data.importSource",
+               "showProcess": true,
+               "variant": "contained",
+               "color": "primary",
+               "confirm": {
+                  "condition": "true",
+                  "type": "warning",
+                  "text": {
+                     "en": "Replace the NG visualization with the selected configuration? A restore point will be saved for the current NG configuration.",
+                     "de": "Die NG-Visualisierung durch die gewählte Konfiguration ersetzen? Die aktuelle NG-Konfiguration wird vorher als Backup gespeichert."
+                  },
+                  "ok": {
+                     "en": "Import",
+                     "de": "Importieren"
+                  }
+               },
+               "newLine": true,
+               "xs": 12,
+               "sm": 4
+            }
+         }
+      },
       "_WikiTab": {
          "type": "panel",
          "label": "WIKI",
