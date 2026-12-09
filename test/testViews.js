@@ -44,6 +44,7 @@ describe('Energy flow views', () => {
         expect(saved.elements[firstId].view).to.equal(detail);
         const restored = new EnergyFlowViews(JSON.parse(JSON.stringify(saved)), detail);
         expect(Object.keys(restored.current.elements)).to.deep.equal([String(firstId), String(secondId)]);
+        expect(restored.current.elements[firstId]).to.deep.equal({ id: firstId, type: 'rect' });
         expect(Object.keys(restored.current.defs)).to.deep.equal([path]);
         expect(Object.keys(restored.current.lines)).to.deep.equal(['line_' + path]);
         expect(Object.keys(restored.current.animations)).to.deep.equal(['anim_' + path]);

@@ -57,13 +57,7 @@ const energyFlowViewRuntime = (() => {
 
     function draw() {
         generation++;
-        $('.placeholders').empty();
-        const byPosition = (left, right) => (left.position ?? Infinity) - (right.position ?? Infinity);
-        // The SVG has separate stacking contexts for shapes, text, icons and lines.
-        for (const element of Object.values(configuration.elements).sort(byPosition)) svgElement(element);
-        for (const path of Object.values(configuration.defs)) svgElement(path);
-        for (const line of Object.values(configuration.lines).sort(byPosition)) svgElement(line);
-        for (const animation of Object.values(configuration.animations)) svgElement(animation);
+        energyFlowViewCanvas.render(model.current, svgElement);
         drawn = true;
         if (latestData) refreshData(latestData, true);
         notify();
@@ -107,42 +101,14 @@ const energyFlowViewRuntime = (() => {
         nextElementId: () => model.nextElementId(),
         get generation() { return generation; },
         canvasFits(width, height) {
-            let right = 0;
-            let bottom = 0;
-            let metrics;
-            for (const element of Object.values(model.snapshot().elements)) {
-                let { width = 1, height = 1 } = element;
-                const { type, id, pos_x, pos_y, stroke = 0 } = element;
-                if (type === 'circle') {
-                    width = height = element.radius;
-                } else if (type === 'text') {
-                    if (Object.hasOwn(configuration.elements, id) && document.getElementById(id)) {
-                        const size = getElementCoords(id);
-                        width = size.width / 2;
-                        height = size.height / 2;
-                    } else {
-                        // Hidden views have no SVG nodes to measure.
-                        metrics ??= document.createElement('canvas').getContext('2d');
-                        const fontSize = Number(element.font_size) || 16;
-                        metrics.font = `${fontSize}px ${element.font_family || 'sans-serif'}`;
-                        const value = element.source_display === 'own_text' ? element.text : latestData?.values?.[id] ?? element.text;
-                        const text = [element.prepend, value, element.append, element.unit].join('');
-                        const lines = text.split(/<br>|\n/);
-                        width = Math.max(...lines.map(line => metrics.measureText(line).width)) / 2;
-                        height = lines.length * fontSize / 2;
-                    }
-                }
-                right = Math.max(right, Number(pos_x) + Number(width) + Number(stroke));
-                bottom = Math.max(bottom, Number(pos_y) + Number(height) + Number(stroke));
-            }
-            return { width: width > right, height: height > bottom };
+            return energyFlowViewCanvas.fits(width, height, model.elements(), model.current.elements, latestData, getElementCoords);
         },
         filterData(data, preview) {
             // A preview response contains just one element. Keep the latest instance-wide
             // data so switching canvases can immediately populate all its saved elements.
             if (!preview) latestData = data;
             if (!drawn) return;
-            const { elements, lines, animations } = configuration;
+            const { elements, lines, animations } = model.current;
             const visible = id => Object.hasOwn(elements, id) || Object.hasOwn(lines, id) || Object.hasOwn(animations, id);
             return Object.fromEntries(Object.entries(data).map(([key, entries]) => [
                 key, Object.fromEntries(Object.entries(entries).filter(([id]) => visible(id)))

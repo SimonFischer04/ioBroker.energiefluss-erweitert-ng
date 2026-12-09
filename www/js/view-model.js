@@ -25,8 +25,8 @@ class EnergyFlowViews {
             }
         }
         for (const key of EnergyFlowViews.diagramKeys) {
-            for (const [id, entry] of Object.entries(config[key] || {})) {
-                const { diagram } = this.records.get(entry.view) || defaultView;
+            for (const [id, { view, ...entry }] of Object.entries(config[key] || {})) {
+                const { diagram } = this.records.get(view) || defaultView;
                 diagram[key][id] = entry;
             }
         }
@@ -86,6 +86,12 @@ class EnergyFlowViews {
         return max + 1;
     }
 
+    *elements() {
+        for (const { diagram } of this.records.values()) {
+            yield* Object.values(diagram.elements);
+        }
+    }
+
     // The adapter consumes one flat set of IDs for subscriptions and calculations.
     // Stamp ownership here, including for newly drawn, duplicated or imported items.
     snapshot() {
@@ -94,12 +100,8 @@ class EnergyFlowViews {
         for (const { id: viewId, diagram } of this.records.values()) {
             for (const key of EnergyFlowViews.diagramKeys) {
                 for (const [id, entry] of Object.entries(diagram[key])) {
-                    if (viewId === 'default') {
-                        const { view, ...properties } = entry;
-                        result[key][id] = properties;
-                    } else {
-                        result[key][id] = { ...entry, view: viewId };
-                    }
+                    const { view, ...properties } = entry;
+                    result[key][id] = viewId === 'default' ? properties : { ...properties, view: viewId };
                 }
             }
         }
