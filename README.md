@@ -58,6 +58,9 @@ The response contains the `help` text and a `commands` array with `{ command: 'h
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- Added multiple named energy flow views per instance with shared data sources, direct links, VIS widget support and iFrame overlays. [Upstream issue #490](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/issues/490)
+
 ### 0.9.0 (2026-11-30)
 - Added read-only MCP help for the instance's dashboard data and calculations.
 
