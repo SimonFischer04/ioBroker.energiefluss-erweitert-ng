@@ -67,7 +67,6 @@ The response contains the `help` text and a `commands` array with `{ command: 'h
 -->
 ### **WORK IN PROGRESS**
 - Import the entire workspace or add a single view from another Original or NG instance.
-- Added a distinct NG adapter icon for Admin, the browser, the PWA and the VIS widget.
 - Added multiple named energy flow views per instance with shared data sources, direct links, VIS widget support and iFrame overlays. [Upstream issue #490](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/issues/490)
 
 ### 0.9.0 (2026-11-30)
