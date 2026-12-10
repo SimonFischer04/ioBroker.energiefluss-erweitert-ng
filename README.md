@@ -22,7 +22,7 @@
 > [!NOTE]
 > This adapter is a fork of [ioBroker.energiefluss-erweitert](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert) by SKB with fixes and improvements that are not (yet) available upstream.
 > It is installed as its own adapter (`energiefluss-erweitert-ng`) and can run side by side with the original one.
-> It aims to stay backwards compatible with the configuration of the original adapter, so you should be able to copy-paste your existing configuration into this adapter. Upstream changes are merged regularly.
+> It aims to stay backwards compatible with the configuration of the original adapter, so you should be able to copy-paste your existing configuration into this adapter or use the new importer in the adapter settings. Upstream changes are merged regularly.
 >
 > Please report issues of this fork [here](https://github.com/SimonFischer04/ioBroker.energiefluss-erweitert-ng/issues) and not in the upstream repository.
 
@@ -30,6 +30,15 @@
 
 - Multiple named energy flow views per instance, with shared data sources and a direct link to each view
 - Support for running behind a reverse proxy on a non-root path (e.g. `/web/ioBroker.energiefluss-erweitert-ng`)
+
+### Upstream versions
+
+| Energiefluss-erweitert NG | Original version included |
+| --- | --- |
+| 0.8.4 | [0.8.3](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/releases/tag/v0.8.3) |
+| 0.9.0 | [0.8.3](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/releases/tag/v0.8.3) |
+
+---
 
 This adapter provides a dynamic and animated visualization of energy flows for all connected elements in your smart home. It supports sources like photovoltaics, storage systems (batteries), household consumption, grid import/export, electric vehicle charging, and other energy-consuming or generating devices. Each flow is represented with clear bi-directional lines, animation dots and real-time values, allowing you to easily monitor and analyze energy distribution. You can customize icons, colors, and layout, and even use formulas to calculate derived values, giving you a flexible and fully interactive energy management dashboard.
 
@@ -40,13 +49,6 @@ This adapter provides a dynamic and animated visualization of energy flows for a
 * :de: [Deutsche Beschreibung](./docs/de/README.md)
 * :eyeglasses: [Views Showcase (upstream)](https://forum.iobroker.net/topic/74890/energiefluss-erweitert-ansichten/)
 * :grey_question: [Wiki (upstream)](https://www.kreyenborg.koeln/wissensdatenbank/Kategorie/iobroker-energiefluss-erweitert/)
-
-### Upstream versions
-
-| Energiefluss-erweitert NG | Original version included |
-| --- | --- |
-| 0.8.4 | [0.8.3](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/releases/tag/v0.8.3) |
-| 0.9.0 | [0.8.3](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/releases/tag/v0.8.3) |
 
 ### MCP and agent help
 
