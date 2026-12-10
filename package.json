@@ -1,6 +1,6 @@
 {
   "name": "iobroker.energiefluss-erweitert-ng",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "This ioBroker adapter is the next Version of the energiefluss with the attribute 'erweitert' and allows to display an energyflow animation inside an iframe or HTML DIV.",
   "author": {
     "name": "Simon Fischer",

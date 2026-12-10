@@ -67,7 +67,7 @@ The response contains the `help` text and a `commands` array with `{ command: 'h
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.10.0 (2026-12-10)
 - Import the entire workspace or add a single view from another Original or NG instance.
 - Added multiple named energy flow views per instance with shared data sources, direct links, VIS widget support and iFrame overlays. [Upstream issue #490](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/issues/490)
 
@@ -94,10 +94,6 @@ The response contains the `help` text and a `commands` array with `{ command: 'h
 - FIX: Fading out Context-menu on live view, if touch-move is detected
 - Added: Improved 'Power-saving'-mode to not use static times instead of calculating possible animation Frames
 - Added: Context-Menu on live view is now disabled by default - to enable it again, change it in settings area
-
-### 0.8.1 (2025-10-21)
-- FIX: Dialog for line animation overrides was not opening
-- Added: VIS and VIS-2 widget added. Just drag the widget to VIS and set the adapter instance
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
