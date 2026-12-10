@@ -36,6 +36,12 @@ To open inverter details with a click from your PV overview, edit the overview e
 
 The editor’s **Live-View** link opens the selected view. For additional views it includes a stable ID (`?instance=0&view=<ID>`), so the link still works after a rename. Omitting `view` opens the default view. In the VIS widget, copy the value of the `view` URL parameter into **View ID**, or leave the field empty to show the selected adapter instance’s default view.
 
+### Import a view from another instance
+
+In ioBroker Admin, open the destination instance’s settings and select **Import**. Choose an Original or NG source instance on the same host. Under **Import scope**, select a view and give it a new name if needed. The import adds the view and its data sources. The destination workspace supplies global settings and calculations. The shared canvas expands if needed.
+
+Choose **Entire workspace (replace)** to copy all views, including their links and global settings. The importer backs up any existing destination configuration first.
+
 ---
 
 ## 🧩 Elements

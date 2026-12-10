@@ -36,6 +36,12 @@ Um Wechselrichterdetails per Klick aus der PV-Übersicht zu öffnen, bearbeite d
 
 Über **Live-Ansicht** im Editor erhältst du den Direktlink zur ausgewählten Ansicht. Für zusätzliche Ansichten enthält er eine feste ID (`?instance=0&view=<ID>`), die beim Umbenennen erhalten bleibt. Ohne `view` öffnet der Link die Standardansicht. Im VIS-Widget kannst du den Wert des URL-Parameters `view` in das Feld **Ansichts-ID** kopieren. Ein leeres Feld zeigt die Standardansicht der gewählten Adapterinstanz.
 
+### Ansicht aus einer anderen Instanz importieren
+
+Öffne in ioBroker Admin die Einstellungen der Zielinstanz und dann **Import**. Wähle eine Original- oder NG-Quellinstanz auf demselben Host. Wähle unter **Importumfang** eine Ansicht und gib ihr bei Bedarf einen neuen Namen. Der Import fügt sie mit ihren Datenquellen hinzu. Globale Einstellungen und Berechnungen stammen weiterhin aus dem Arbeitsbereich der Zielinstanz. Falls nötig, wird die gemeinsame Zeichenfläche vergrößert.
+
+Mit **Gesamter Arbeitsbereich (ersetzen)** übernimmst du alle Ansichten samt ihren Verknüpfungen und globalen Einstellungen. Der Import sichert eine vorhandene Zielkonfiguration vorher als Backup.
+
 ---
 
 ## 🧩 Elemente
