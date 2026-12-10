@@ -11,7 +11,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { getAdapterHelp } = require('./lib/help.js');
 const systemDictionary = require('./lib/dictionary.js');
-const { prepareImport, importWorkspace } = require('./lib/import-original.js');
+const { listImportSources, prepareImport, importWorkspace } = require('./lib/import-original.js');
+const EnergyFlowViews = require('./www/js/view-model.js');
 let instanceDir;
 const backupDir = '/backup';
 
@@ -42,15 +43,20 @@ let subscribeArray = [];
 let systemLang = 'en';
 
 const importErrors = {
-    selectSource: ['Select an original instance.', 'Wählen Sie eine Originalinstanz aus.'],
-    sourceMissing: ['The original instance could not be found.', 'Die Originalinstanz wurde nicht gefunden.'],
+    selectSource: ['Select another Original or NG instance.', 'Wählen Sie eine andere Original- oder NG-Instanz aus.'],
+    sourceMissing: ['The source instance could not be found.', 'Die Quellinstanz wurde nicht gefunden.'],
     differentHost: [
-        'The original instance, the NG instance and their Web adapters must use the same host.',
-        'Die Originalinstanz, die NG-Instanz und ihre Web-Adapter müssen auf demselben Host liegen.',
+        'The source, destination and their Web adapters must use the same host.',
+        'Quell- und Zielinstanz sowie ihre Web-Adapter müssen auf demselben Host liegen.',
     ],
     invalidConfiguration: [
-        'The original instance has no valid saved configuration.',
-        'Die Originalinstanz hat keine gültige gespeicherte Konfiguration.',
+        'The source instance has no valid saved configuration.',
+        'Die Quellinstanz hat keine gültige gespeicherte Konfiguration.',
+    ],
+    viewMissing: ['Select a view from the source instance.', 'Wählen Sie eine Ansicht aus der Quellinstanz aus.'],
+    invalidTargetConfiguration: [
+        'The destination workspace could not be read.',
+        'Der Zielarbeitsbereich konnte nicht gelesen werden.',
     ],
     configurationChanged: [
         'The NG configuration changed during the import. Please try again.',
@@ -202,6 +208,8 @@ class EnergieflussErweitertNg extends utils.Adapter {
                 // Request the list of Backups
                 let fileList = [];
                 switch (obj.command) {
+                    case '_listImportSources':
+                    case '_listImportViews':
                     case '_previewOriginalImport':
                     case '_importOriginal':
                         await this.onImportMessage(obj);
@@ -425,14 +433,19 @@ class EnergieflussErweitertNg extends utils.Adapter {
             return;
         }
         const preview = obj.command === '_previewOriginalImport';
+        const listSources = obj.command === '_listImportSources';
+        const listViews = obj.command === '_listImportViews';
+        const importing = obj.command === '_importOriginal';
         const german = this.language === 'de';
-        const reply = (result, error = false) =>
-            this.sendTo(
-                obj.from,
-                obj.command,
-                preview ? { text: result } : error ? { error: result } : { result },
-                obj.callback,
-            );
+        const reply = (result, error = false) => {
+            let response = error ? { error: result } : { result };
+            if (listSources || listViews) {
+                response = error ? [] : result;
+            } else if (preview) {
+                response = { text: result };
+            }
+            this.sendTo(obj.from, obj.command, response, obj.callback);
+        };
         if (!/^system\.adapter\.admin\.\d+$/.test(obj.from)) {
             reply(
                 german ? 'Der Import ist in ioBroker Admin verfügbar.' : 'Import is available in ioBroker Admin.',
@@ -445,18 +458,33 @@ class EnergieflussErweitertNg extends utils.Adapter {
             return;
         }
 
-        if (!preview) {
+        if (importing) {
             this.importRunning = true;
         }
         try {
-            const source = obj.message.source;
-            if (preview) {
+            const { source, view, name } = obj.message;
+            if (listSources) {
+                reply(await listImportSources(this));
+            } else if (listViews) {
+                const { originalConfiguration } = await prepareImport(this, source);
+                const views = new EnergyFlowViews(originalConfiguration).views;
+                reply([
+                    { value: '*', label: german ? 'Gesamter Arbeitsbereich (ersetzen)' : 'Entire workspace (replace)' },
+                    ...views.map(entry => ({
+                        value: entry.id,
+                        label: entry.name || (german ? 'Standardansicht' : 'Default view'),
+                    })),
+                ]);
+            } else if (preview) {
                 const { images } = await prepareImport(this, source);
                 reply(
                     german ? `${source} · ${images.size} Galeriebilder` : `${source} · ${images.size} gallery images`,
                 );
             } else {
-                const { added, total } = await importWorkspace(this, source);
+                const { added, total } = await importWorkspace(this, source, {
+                    view,
+                    name: typeof name === 'string' ? name : undefined,
+                });
                 this.log.info(
                     `Imported configuration and ${total} gallery images from ${source} (${added} newly copied).`,
                 );
@@ -474,7 +502,7 @@ class EnergieflussErweitertNg extends utils.Adapter {
                     true,
                 );
             } else {
-                this.log.error(`Original import failed: ${error.message}`);
+                this.log.error(`Workspace import failed: ${error.message}`);
                 reply(
                     german
                         ? 'Der Import ist fehlgeschlagen. Details stehen im ioBroker-Protokoll.'
@@ -483,7 +511,7 @@ class EnergieflussErweitertNg extends utils.Adapter {
                 );
             }
         } finally {
-            if (!preview) {
+            if (importing) {
                 this.importRunning = false;
             }
         }

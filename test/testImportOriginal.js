@@ -25,12 +25,13 @@ describe('Import from Energiefluss-erweitert', () => {
     let targetGallery;
     let targetConfig;
     let adapter;
+    let listImportSources;
     let prepareImport;
     let importWorkspace;
 
     beforeEach(async () => {
         dataDir = await fs.mkdtemp(path.join(os.tmpdir(), 'energiefluss-import-'));
-        ({ prepareImport, importWorkspace } = proxyquire('../lib/import-original', {
+        ({ listImportSources, prepareImport, importWorkspace } = proxyquire('../lib/import-original', {
             '@iobroker/adapter-core': { getAbsoluteDefaultDataDir: () => dataDir },
         }));
         sourceGallery = path.join(dataDir, source, 'userFiles');
@@ -141,5 +142,96 @@ describe('Import from Energiefluss-erweitert', () => {
         await assert.rejects(importWorkspace(adapter, source), { message: 'invalidConfiguration' });
         assert.equal(targetConfig, previous);
         await assert.rejects(fs.stat(targetGallery), { code: 'ENOENT' });
+    });
+
+    it('offers Original and NG instances and excludes the destination', async () => {
+        const ng = 'energiefluss-erweitert-ng.2';
+        adapter.getObjectViewAsync = async () => ({
+            rows: [source, ng, target, 'web.0', 'energiefluss-erweitert-test.0'].map(id => ({
+                id: `system.adapter.${id}`,
+            })),
+        });
+        assert.deepEqual(await listImportSources(adapter), [source, ng].map(id => ({ value: id, label: id })));
+        await assert.rejects(prepareImport(adapter, target), { message: 'selectSource' });
+    });
+
+    it('sets the first imported view as the default in an empty workspace', async () => {
+        targetConfig = '{}';
+        const workspace = {
+            basic: { width: 800, height: 600 },
+            elements: { 10: { id: 10, source: 0, href: 'panel.png' } },
+            datasources: { 0: { source: `${source}.calculation.consumption`, alias: 'Consumption' } },
+        };
+        adapter.getForeignStateAsync = async () => ({ val: JSON.stringify(workspace) });
+
+        await importWorkspace(adapter, source, { view: 'default', name: 'Overview' });
+        const result = JSON.parse(targetConfig);
+        assert.deepEqual(result.views, [{ id: 'default', name: 'Overview' }]);
+        assert.deepEqual(result.elements, workspace.elements);
+        assert.equal(result.datasources[0].source, `${target}.calculation.consumption`);
+        assert.deepEqual(result.basic, workspace.basic);
+    });
+
+    it('adds a selected NG view with remapped connections and data sources', async () => {
+        const ng = 'energiefluss-erweitert-ng.2';
+        const saved = {
+            basic: { width: 800, height: 600 },
+            views: [{ id: 'detail', name: 'Panels' }],
+            datasources: {
+                0: { source: 'pv.0.power', alias: 'PV' },
+                1: { source: `${ng}.calculation.elements.element_1.addition`, alias: 'Sum' },
+                2: { source: `${ng}.calculation.remainingBattery`, alias: 'Battery' },
+            },
+            elements: {
+                1: { id: 1, view: 'detail', source: 0, add: [2], url: '?view=detail' },
+                2: { id: 2, view: 'detail', source_action: 1, url: '?view=default' },
+                3: { id: 3 },
+            },
+            defs: { path_1_2: { id: 'path_1_2', view: 'detail' } },
+            lines: { line_path_1_2: { id: 'line_path_1_2', href: '#path_1_2', view: 'detail' } },
+            animations: { anim_path_1_2: { id: 'anim_path_1_2', href: '#path_1_2', source: 0, view: 'detail' } },
+        };
+        const getObject = adapter.getForeignObjectAsync;
+        adapter.getForeignObjectAsync = id => getObject(id === `system.adapter.${ng}` ? `system.adapter.${source}` : id);
+        adapter.getForeignStateAsync = async id => {
+            assert.equal(id, `${ng}.configuration`);
+            return { val: JSON.stringify(saved) };
+        };
+        const existing = {
+            basic: { width: 600, height: 700, styles: '.custom {}' },
+            elements: { 1: { id: 1, source: 0 } },
+            datasources: { 0: { source: 'other.0.power', alias: 'Other' }, 1: saved.datasources[0] },
+            calculation: { consumption: { production: [0] } },
+        };
+        targetConfig = JSON.stringify(existing);
+        await assert.rejects(importWorkspace(adapter, ng, { view: 'missing' }), { message: 'viewMissing' });
+        assert.equal(targetConfig, JSON.stringify(existing));
+
+        await importWorkspace(adapter, ng, { view: 'detail', name: ' Roof ' });
+        const result = JSON.parse(targetConfig);
+        const [defaultView, detail] = result.views;
+        assert.equal(defaultView.id, 'default');
+        assert.equal(detail.name, 'Roof');
+        assert.deepEqual(result.basic, { ...existing.basic, width: 800 });
+        assert.deepEqual(result.calculation, existing.calculation);
+        assert.deepEqual(result.elements['1'], existing.elements['1']);
+        const added = Object.values(result.elements).filter(element => element.view === detail.id);
+        assert.equal(added.length, 2);
+        const [panel, action] = added;
+        assert.equal(panel.source, 1);
+        assert.equal(panel.url, `?view=${detail.id}`);
+        assert.equal(action.url, '');
+        assert.equal(result.datasources[panel.add[0]].source, saved.datasources[2].source);
+        assert.equal(result.datasources[action.source_action].source, `${target}.calculation.elements.element_${panel.id}.addition`);
+        const pathId = `path_${panel.id}_${action.id}`;
+        assert.equal(result.defs[pathId].id, pathId);
+        assert.equal(result.lines[`line_${pathId}`].href, `#${pathId}`);
+        assert.equal(result.animations[`anim_${pathId}`].source, 1);
+
+        await importWorkspace(adapter, ng, { view: '*' });
+        const replaced = JSON.parse(targetConfig);
+        assert.deepEqual(replaced.views, saved.views);
+        assert.deepEqual(replaced.elements, saved.elements);
+        assert.equal(replaced.datasources[1].source, `${target}.calculation.elements.element_1.addition`);
     });
 });

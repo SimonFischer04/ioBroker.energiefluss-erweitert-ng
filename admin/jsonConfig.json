@@ -99,17 +99,20 @@
             "_importInfo": {
                "type": "staticText",
                "text": {
-                  "en": "Import a saved visualization and its gallery images from Energiefluss-erweitert on the same ioBroker host.",
-                  "de": "Übernehmen Sie die gespeicherte Visualisierung und ihre Galeriebilder von Energiefluss-erweitert auf demselben ioBroker-Host."
+                  "en": "Import all views or add one view from another Original or NG instance on the same ioBroker host.",
+                  "de": "Übernehmen Sie alle Ansichten oder fügen Sie eine einzelne Ansicht aus einer anderen Original- oder NG-Instanz auf demselben ioBroker-Host hinzu."
                },
                "xs": 12
             },
             "importSource": {
-               "type": "instance",
-               "adapter": "energiefluss-erweitert",
+               "type": "selectSendTo",
+               "command": "_listImportSources",
+               "data": {},
+               "manual": false,
+               "noTranslation": true,
                "label": {
-                  "en": "Original instance",
-                  "de": "Originalinstanz"
+                  "en": "Source instance",
+                  "de": "Quellinstanz"
                },
                "doNotSave": true,
                "newLine": true,
@@ -125,15 +128,43 @@
                "newLine": true,
                "xs": 12
             },
+            "importView": {
+               "type": "selectSendTo",
+               "command": "_listImportViews",
+               "jsonData": "{\"source\":\"${data.importSource}\"}",
+               "alsoDependsOn": ["importSource"],
+               "manual": false,
+               "noTranslation": true,
+               "doNotSave": true,
+               "hidden": "!data.importSource",
+               "label": {
+                  "en": "Import scope",
+                  "de": "Importumfang"
+               },
+               "newLine": true,
+               "xs": 12,
+               "sm": 6
+            },
+            "importViewName": {
+               "type": "text",
+               "doNotSave": true,
+               "hidden": "!data.importSource || !data.importView || data.importView === '*'",
+               "label": {
+                  "en": "Name of the imported view (optional)",
+                  "de": "Name der importierten Ansicht (optional)"
+               },
+               "xs": 12,
+               "sm": 6
+            },
             "_importStart": {
                "type": "sendTo",
                "command": "_importOriginal",
-               "jsonData": "{\"source\":\"${data.importSource}\"}",
+               "jsonData": "{\"source\":\"${data.importSource}\",\"view\":${JSON.stringify(data.importView || '')},\"name\":${JSON.stringify(data.importViewName || '')}}",
                "label": {
                   "en": "Start import",
                   "de": "Import starten"
                },
-               "disabled": "!data.importSource",
+               "disabled": "!data.importSource || !data.importView",
                "showProcess": true,
                "variant": "contained",
                "color": "primary",
@@ -141,8 +172,8 @@
                   "condition": "true",
                   "type": "warning",
                   "text": {
-                     "en": "Replace the NG visualization with the selected configuration? A restore point will be saved for the current NG configuration.",
-                     "de": "Die NG-Visualisierung durch die gewählte Konfiguration ersetzen? Die aktuelle NG-Konfiguration wird vorher als Backup gespeichert."
+                     "en": "Start the selected import? An entire workspace replaces the current layout. A single view is added to it. The current workspace is backed up first.",
+                     "de": "Den gewählten Import starten? Der gesamte Arbeitsbereich ersetzt das aktuelle Layout. Eine einzelne Ansicht wird hinzugefügt. Der aktuelle Arbeitsbereich wird vorher gesichert."
                   },
                   "ok": {
                      "en": "Import",

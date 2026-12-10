@@ -41,6 +41,13 @@ This adapter provides a dynamic and animated visualization of energy flows for a
 * :eyeglasses: [Views Showcase (upstream)](https://forum.iobroker.net/topic/74890/energiefluss-erweitert-ansichten/)
 * :grey_question: [Wiki (upstream)](https://www.kreyenborg.koeln/wissensdatenbank/Kategorie/iobroker-energiefluss-erweitert/)
 
+### Upstream versions
+
+| Energiefluss-erweitert NG | Original version included |
+| --- | --- |
+| 0.8.4 | [0.8.3](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/releases/tag/v0.8.3) |
+| 0.9.0 | [0.8.3](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/releases/tag/v0.8.3) |
+
 ### MCP and agent help
 
 Agents such as pi-agent can discover the adapter through `common.supportedMessages.help` and read its instance-specific help through `adapter_help`. The reply describes the dashboard data and calculation states, including which results depend on the workspace configuration. [pi-agent documentation](https://github.com/sadam6752-tech/ioBroker.pi-agent#commands-to-other-adapters)
@@ -59,6 +66,7 @@ The response contains the `help` text and a `commands` array with `{ command: 'h
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- Import the entire workspace or add a single view from another Original or NG instance.
 - Added multiple named energy flow views per instance with shared data sources, direct links, VIS widget support and iFrame overlays. [Upstream issue #490](https://github.com/SKB-CGN/ioBroker.energiefluss-erweitert/issues/490)
 
 ### 0.9.0 (2026-11-30)
