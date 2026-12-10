@@ -97,6 +97,7 @@ const energyFlowViewRuntime = (() => {
     return {
         load,
         draw,
+        url,
         snapshot: () => model.snapshot(),
         nextElementId: () => model.nextElementId(),
         get generation() { return generation; },

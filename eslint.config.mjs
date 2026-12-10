@@ -13,6 +13,7 @@ export default [
             'test/**/*.js',
             '*.config.mjs',
             'build',
+            'private/',
             'admin/build',
             'admin/words.js',
             'admin/admin.d.ts',
