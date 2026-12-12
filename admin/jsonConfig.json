@@ -1,228 +1,228 @@
 {
-   "type": "tabs",
-   "tabsStyle": {
-      "width": "calc(100% - 100px)"
-   },
-   "i18n": true,
-   "items": {
-      "_StandardTab": {
-         "type": "panel",
-         "label": "main_settings",
-         "items": {
-            "_introTx": {
-               "type": "staticText",
-               "text": "introTx",
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12,
-               "newLine": true
-            },
-            "_lostConfigTx": {
-               "type": "staticText",
-               "text": "lostConfigTx",
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12,
-               "newLine": true
-            },
-            "_accessKeyTx": {
-               "type": "staticText",
-               "text": "accessKeyTx",
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12,
-               "newLine": true
-            },
-            "staticLink1": {
-               "type": "staticLink",
-               "text": "AccessKey at Wikipedia",
-               "href": "https://en.wikipedia.org/wiki/Access_key",
-               "icon": "info",
-               "newLine": true,
-               "xs": 12,
-               "sm": 12,
-               "md": 6,
-               "lg": 4,
-               "xl": 4
-            },
-            "BrowserKeys": {
-               "type": "staticText",
-               "format": "html",
-               "text": "<table style='width:100%;border-collapse:collapse;'><thead><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><th style='padding:15px 5px;text-align:left;'>Browser</th><th style='padding:15px 5px;text-align:left;' class='translate' data-lang='keyCombinationTx'>Key</th></tr></thead><tbody><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Chrome</td><td style='padding:15px 5px;'>Windows: <kbd>Alt</kbd> + (<kbd>⇧ Shift</kbd>) + <kbd>e</kbd><br>Mac: <kbd>Ctrl</kbd>+ <kbd>⌥ Opt</kbd> + e</td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Firefox</td><td style='padding:15px 5px;'><kbd>Alt</kbd> + <kbd>⇧ Shift</kbd> + <kbd>e</kbd><br>Mac: <kbd>Ctrl</kbd>+ <kbd>⌥ Opt</kbd> + e</td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Internet Explorer</td><td style='padding:15px 5px;'><kbd>Alt</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Microsoft Edge</td><td style='padding:15px 5px;'><kbd>Alt</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Opera &gt;=15</td><td style='padding:15px 5px;'><kbd>Alt</kbd> + <kbd>⇧ Shift</kbd> + <kbd>e</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Opera &lt;= 12</td><td style='padding:15px 5px;'><kbd>⇧ Shift</kbd> + <kbd>ESC</kbd> + <kbd>e</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Safari</td><td style='padding:15px 5px;'>Windows:<kbd>Alt</kbd> + <kbd>e</kbd><br>Mac: <kbd>Crtl</kbd> + <kbd>e</kbd></td></tr></tbody></table>",
-               "newLine": true,
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12
-            }
-         }
-      },
-      "_PasswordTab": {
-         "type": "panel",
-         "label": "password",
-         "items": {
-            "passwordTxt": {
-               "type": "staticText",
-               "text": "ex_password",
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 6,
-               "xl": 6
-            },
-            "password": {
-               "type": "password",
-               "label": "password",
-               "newLine": true,
-               "xs": 12,
-               "sm": 12,
-               "md": 6,
-               "lg": 4,
-               "xl": 4
-            }
-         }
-      },
-      "_ImportTab": {
-         "type": "panel",
-         "label": {
-            "en": "Import",
-            "de": "Import"
-         },
-         "items": {
-            "_importInfo": {
-               "type": "staticText",
-               "text": {
-                  "en": "Import all views or add one view from another Original or NG instance on the same ioBroker host.",
-                  "de": "Übernehmen Sie alle Ansichten oder fügen Sie eine einzelne Ansicht aus einer anderen Original- oder NG-Instanz auf demselben ioBroker-Host hinzu."
-               },
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12
-            },
-            "importSource": {
-               "type": "selectSendTo",
-               "command": "_listImportSources",
-               "data": {},
-               "manual": false,
-               "noTranslation": true,
-               "label": {
-                  "en": "Source instance",
-                  "de": "Quellinstanz"
-               },
-               "doNotSave": true,
-               "newLine": true,
-               "xs": 12,
-               "sm": 6,
-               "md": 6,
-               "lg": 6,
-               "xl": 6
-            },
-            "_importPreview": {
-               "type": "textSendTo",
-               "command": "_previewOriginalImport",
-               "jsonData": "{\"source\":\"${data.importSource}\"}",
-               "alsoDependsOn": ["importSource"],
-               "hidden": "!data.importSource",
-               "newLine": true,
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12
-            },
-            "importView": {
-               "type": "selectSendTo",
-               "command": "_listImportViews",
-               "jsonData": "{\"source\":\"${data.importSource}\"}",
-               "alsoDependsOn": ["importSource"],
-               "manual": false,
-               "noTranslation": true,
-               "doNotSave": true,
-               "hidden": "!data.importSource",
-               "label": {
-                  "en": "Import scope",
-                  "de": "Importumfang"
-               },
-               "newLine": true,
-               "xs": 12,
-               "sm": 6,
-               "md": 6,
-               "lg": 6,
-               "xl": 6
-            },
-            "importViewName": {
-               "type": "text",
-               "doNotSave": true,
-               "hidden": "!data.importSource || !data.importView || data.importView === '*'",
-               "label": {
-                  "en": "Name of the imported view (optional)",
-                  "de": "Name der importierten Ansicht (optional)"
-               },
-               "xs": 12,
-               "sm": 6,
-               "md": 6,
-               "lg": 6,
-               "xl": 6
-            },
-            "_importStart": {
-               "type": "sendTo",
-               "command": "_importOriginal",
-               "jsonData": "{\"source\":\"${data.importSource}\",\"view\":${JSON.stringify(data.importView || '')},\"name\":${JSON.stringify(data.importViewName || '')}}",
-               "label": {
-                  "en": "Start import",
-                  "de": "Import starten"
-               },
-               "disabled": "!data.importSource || !data.importView",
-               "showProcess": true,
-               "variant": "contained",
-               "color": "primary",
-               "confirm": {
-                  "condition": "true",
-                  "type": "warning",
-                  "text": {
-                     "en": "Start the selected import? An entire workspace replaces the current layout. A single view is added to it. The current workspace is backed up first.",
-                     "de": "Den gewählten Import starten? Der gesamte Arbeitsbereich ersetzt das aktuelle Layout. Eine einzelne Ansicht wird hinzugefügt. Der aktuelle Arbeitsbereich wird vorher gesichert."
-                  },
-                  "ok": {
-                     "en": "Import",
-                     "de": "Importieren"
-                  }
-               },
-               "newLine": true,
-               "xs": 12,
-               "sm": 4,
-               "md": 4,
-               "lg": 4,
-               "xl": 4
-            }
-         }
-      },
-      "_WikiTab": {
-         "type": "panel",
-         "label": "WIKI",
-         "noTranslation": true,
-         "items": {
-            "_wikiLink": {
-               "type": "staticLink",
-               "text": "WIKI",
-               "noTranslation": true,
-               "href": "https://www.kreyenborg.koeln/wissensdatenbank/Kategorie/iobroker-energiefluss-erweitert/",
-               "xs": 12,
-               "sm": 12,
-               "md": 12,
-               "lg": 12,
-               "xl": 12
-            }
-         }
+  "type": "tabs",
+  "tabsStyle": {
+    "width": "calc(100% - 100px)"
+  },
+  "i18n": true,
+  "items": {
+    "_StandardTab": {
+      "type": "panel",
+      "label": "main_settings",
+      "items": {
+        "_introTx": {
+          "type": "staticText",
+          "text": "introTx",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "newLine": true
+        },
+        "_lostConfigTx": {
+          "type": "staticText",
+          "text": "lostConfigTx",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "newLine": true
+        },
+        "_accessKeyTx": {
+          "type": "staticText",
+          "text": "accessKeyTx",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12,
+          "newLine": true
+        },
+        "staticLink1": {
+          "type": "staticLink",
+          "text": "AccessKey at Wikipedia",
+          "href": "https://en.wikipedia.org/wiki/Access_key",
+          "icon": "info",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        },
+        "BrowserKeys": {
+          "type": "staticText",
+          "format": "html",
+          "text": "<table style='width:100%;border-collapse:collapse;'><thead><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><th style='padding:15px 5px;text-align:left;'>Browser</th><th style='padding:15px 5px;text-align:left;' class='translate' data-lang='keyCombinationTx'>Key</th></tr></thead><tbody><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Chrome</td><td style='padding:15px 5px;'>Windows: <kbd>Alt</kbd> + (<kbd>⇧ Shift</kbd>) + <kbd>e</kbd><br>Mac: <kbd>Ctrl</kbd>+ <kbd>⌥ Opt</kbd> + e</td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Firefox</td><td style='padding:15px 5px;'><kbd>Alt</kbd> + <kbd>⇧ Shift</kbd> + <kbd>e</kbd><br>Mac: <kbd>Ctrl</kbd>+ <kbd>⌥ Opt</kbd> + e</td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Internet Explorer</td><td style='padding:15px 5px;'><kbd>Alt</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Microsoft Edge</td><td style='padding:15px 5px;'><kbd>Alt</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Opera &gt;=15</td><td style='padding:15px 5px;'><kbd>Alt</kbd> + <kbd>⇧ Shift</kbd> + <kbd>e</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Opera &lt;= 12</td><td style='padding:15px 5px;'><kbd>⇧ Shift</kbd> + <kbd>ESC</kbd> + <kbd>e</kbd></td></tr><tr style='border-bottom:1px solid rgba(0,0,0,.12);'><td style='padding:15px 5px;'>Safari</td><td style='padding:15px 5px;'>Windows:<kbd>Alt</kbd> + <kbd>e</kbd><br>Mac: <kbd>Crtl</kbd> + <kbd>e</kbd></td></tr></tbody></table>",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        }
       }
-   }
+    },
+    "_PasswordTab": {
+      "type": "panel",
+      "label": "password",
+      "items": {
+        "passwordTxt": {
+          "type": "staticText",
+          "text": "ex_password",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 6,
+          "xl": 6
+        },
+        "password": {
+          "type": "password",
+          "label": "password",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 6,
+          "lg": 4,
+          "xl": 4
+        }
+      }
+    },
+    "_ImportTab": {
+      "type": "panel",
+      "label": {
+        "en": "Import",
+        "de": "Import"
+      },
+      "items": {
+        "_importInfo": {
+          "type": "staticText",
+          "text": {
+            "en": "Import all views or add one view from another Original or NG instance on the same ioBroker host.",
+            "de": "Übernehmen Sie alle Ansichten oder fügen Sie eine einzelne Ansicht aus einer anderen Original- oder NG-Instanz auf demselben ioBroker-Host hinzu."
+          },
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "importSource": {
+          "type": "selectSendTo",
+          "command": "_listImportSources",
+          "data": {},
+          "manual": false,
+          "noTranslation": true,
+          "label": {
+            "en": "Source instance",
+            "de": "Quellinstanz"
+          },
+          "doNotSave": true,
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "_importPreview": {
+          "type": "textSendTo",
+          "command": "_previewOriginalImport",
+          "jsonData": "{\"source\":\"${data.importSource}\"}",
+          "alsoDependsOn": ["importSource"],
+          "hidden": "!data.importSource",
+          "newLine": true,
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        },
+        "importView": {
+          "type": "selectSendTo",
+          "command": "_listImportViews",
+          "jsonData": "{\"source\":\"${data.importSource}\"}",
+          "alsoDependsOn": ["importSource"],
+          "manual": false,
+          "noTranslation": true,
+          "doNotSave": true,
+          "hidden": "!data.importSource",
+          "label": {
+            "en": "Import scope",
+            "de": "Importumfang"
+          },
+          "newLine": true,
+          "xs": 12,
+          "sm": 6,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "importViewName": {
+          "type": "text",
+          "doNotSave": true,
+          "hidden": "!data.importSource || !data.importView || data.importView === '*'",
+          "label": {
+            "en": "Name of the imported view (optional)",
+            "de": "Name der importierten Ansicht (optional)"
+          },
+          "xs": 12,
+          "sm": 6,
+          "md": 6,
+          "lg": 6,
+          "xl": 6
+        },
+        "_importStart": {
+          "type": "sendTo",
+          "command": "_importOriginal",
+          "jsonData": "{\"source\":\"${data.importSource}\",\"view\":${JSON.stringify(data.importView || '')},\"name\":${JSON.stringify(data.importViewName || '')}}",
+          "label": {
+            "en": "Start import",
+            "de": "Import starten"
+          },
+          "disabled": "!data.importSource || !data.importView",
+          "showProcess": true,
+          "variant": "contained",
+          "color": "primary",
+          "confirm": {
+            "condition": "true",
+            "type": "warning",
+            "text": {
+              "en": "Start the selected import? An entire workspace replaces the current layout. A single view is added to it. The current workspace is backed up first.",
+              "de": "Den gewählten Import starten? Der gesamte Arbeitsbereich ersetzt das aktuelle Layout. Eine einzelne Ansicht wird hinzugefügt. Der aktuelle Arbeitsbereich wird vorher gesichert."
+            },
+            "ok": {
+              "en": "Import",
+              "de": "Importieren"
+            }
+          },
+          "newLine": true,
+          "xs": 12,
+          "sm": 4,
+          "md": 4,
+          "lg": 4,
+          "xl": 4
+        }
+      }
+    },
+    "_WikiTab": {
+      "type": "panel",
+      "label": "WIKI",
+      "noTranslation": true,
+      "items": {
+        "_wikiLink": {
+          "type": "staticLink",
+          "text": "WIKI",
+          "noTranslation": true,
+          "href": "https://www.kreyenborg.koeln/wissensdatenbank/Kategorie/iobroker-energiefluss-erweitert/",
+          "xs": 12,
+          "sm": 12,
+          "md": 12,
+          "lg": 12,
+          "xl": 12
+        }
+      }
+    }
+  }
 }

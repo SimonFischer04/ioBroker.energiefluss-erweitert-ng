@@ -100,7 +100,7 @@ The response contains the `help` text and a `commands` array with `{ command: 'h
 ## License
 MIT License
 
-Copyright (c) 2026 Simon Fischer <simi.fischa@gmail.com>
+Copyright (c) 2026 Simon Fischer <simi.fischa@gmail.com>  
 Copyright (c) 2025-2026 SKB <info@skb-web.de>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
