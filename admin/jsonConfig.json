@@ -102,7 +102,11 @@
                   "en": "Import all views or add one view from another Original or NG instance on the same ioBroker host.",
                   "de": "Übernehmen Sie alle Ansichten oder fügen Sie eine einzelne Ansicht aus einer anderen Original- oder NG-Instanz auf demselben ioBroker-Host hinzu."
                },
-               "xs": 12
+               "xs": 12,
+               "sm": 12,
+               "md": 12,
+               "lg": 12,
+               "xl": 12
             },
             "importSource": {
                "type": "selectSendTo",
@@ -117,7 +121,10 @@
                "doNotSave": true,
                "newLine": true,
                "xs": 12,
-               "sm": 6
+               "sm": 6,
+               "md": 6,
+               "lg": 6,
+               "xl": 6
             },
             "_importPreview": {
                "type": "textSendTo",
@@ -126,7 +133,11 @@
                "alsoDependsOn": ["importSource"],
                "hidden": "!data.importSource",
                "newLine": true,
-               "xs": 12
+               "xs": 12,
+               "sm": 12,
+               "md": 12,
+               "lg": 12,
+               "xl": 12
             },
             "importView": {
                "type": "selectSendTo",
@@ -143,7 +154,10 @@
                },
                "newLine": true,
                "xs": 12,
-               "sm": 6
+               "sm": 6,
+               "md": 6,
+               "lg": 6,
+               "xl": 6
             },
             "importViewName": {
                "type": "text",
@@ -154,7 +168,10 @@
                   "de": "Name der importierten Ansicht (optional)"
                },
                "xs": 12,
-               "sm": 6
+               "sm": 6,
+               "md": 6,
+               "lg": 6,
+               "xl": 6
             },
             "_importStart": {
                "type": "sendTo",
@@ -182,7 +199,10 @@
                },
                "newLine": true,
                "xs": 12,
-               "sm": 4
+               "sm": 4,
+               "md": 4,
+               "lg": 4,
+               "xl": 4
             }
          }
       },
